@@ -1,26 +1,121 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #0a0a0f;
+    --foreground: #f8f8f2;
+    --card: #1a1a2e;
+    --card-foreground: #f8f8f2;
+    --popover: #16213e;
+    --popover-foreground: #f8f8f2;
+    --primary: #d4a853;
+    --primary-foreground: #0a0a0f;
+    --secondary: #4a1a6b;
+    --secondary-foreground: #f8f8f2;
+    --muted: #2a2a3e;
+    --muted-foreground: #a0a0ab;
+    --accent: #8b5a2b;
+    --accent-foreground: #f8f8f2;
+    --destructive: #dc2626;
+    --destructive-foreground: #f8f8f2;
+    --border: #3a3a4a;
+    --input: #2a2a3e;
+    --ring: #d4a853;
+    --radius: 0.5rem;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Crimson Text', serif;
+  }
+
+  .card-mystical {
+    background: linear-gradient(135deg, #1a1a2e 0%, #2a2a3e 100%);
+    border: 1px solid #d4a853;
+    box-shadow: 0 4px 20px rgba(212, 168, 83, 0.2);
+  }
+
+  .card-ebony {
+    background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+    color: #ffffff;
+  }
+
+  .card-ruby {
+    background: linear-gradient(135deg, #8b0000 0%, #dc143c 100%);
+    color: #ffffff;
+  }
+
+  .card-emerald {
+    background: linear-gradient(135deg, #006400 0%, #228b22 100%);
+    color: #ffffff;
+  }
+
+  .card-diamond {
+    background: linear-gradient(135deg, #4169e1 0%, #87ceeb 100%);
+    color: #ffffff;
+  }
+
+  .flip-card {
+    perspective: 1000px;
+  }
+
+  .flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+  }
+
+  .flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .flip-card-front,
+  .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 0.5rem;
+  }
+
+  .flip-card-back {
+    transform: rotateY(180deg);
+  }
+
+  .mystical-glow {
+    box-shadow: 0 0 20px rgba(212, 168, 83, 0.4);
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    from {
+      box-shadow: 0 0 20px rgba(212, 168, 83, 0.2);
+    }
+    to {
+      box-shadow: 0 0 30px rgba(212, 168, 83, 0.6);
+    }
+  }
+
+  .card-title {
+    font-family: 'Crimson Text', serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: #d4a853;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .reading-layout {
+    background: radial-gradient(circle at center, rgba(74, 26, 107, 0.3) 0%, rgba(10, 10, 15, 0.8) 70%);
+    min-height: 100vh;
+  }
 }

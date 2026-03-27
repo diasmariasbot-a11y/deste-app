@@ -1,36 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Deste — Η Τράπουλα της Κατίνας
 
-## Getting Started
+A beautiful web app for Greek traditional card divination using the mystical Deste cards.
 
-First, run the development server:
+## ✨ Features
+
+- **Card Library** - Browse all 65 cards with meanings and categories
+- **Digital Readings**:
+  - Tanridna (27 cards) - Complete life analysis
+  - Imperial Cross (10 cards) - Yes/No questions
+- **AI Photo Reading** - Upload photos of physical card spreads for AI analysis
+- **Daily Card** - Get your daily guidance (special energy on Fridays!)
+- **Reading Methods** - Learn traditional divination techniques
+- **Dark Mystical Theme** - Deep purples, golds, and dark backgrounds
+- **Mobile-First Design** - Optimized for phone usage
+- **Greek Language** - Fully localized interface
+
+## 🎴 About Deste
+
+Deste is a traditional Greek divination system with roots dating back to ~600 BC. The deck contains 65 cards divided into:
+
+- **Persons (26)**: Pashas, Sultans, Khanoumisses, Sultanas, Horses, Tzan Mag, Tzan Elements
+- **Symbols (39)**: 4 basic elements + 35 shapes
+
+## 🚀 Tech Stack
+
+- **Framework**: Next.js 15
+- **Styling**: Tailwind CSS + shadcn/ui
+- **AI**: Anthropic Claude for interpretations
+- **Deployment**: Vercel
+- **PWA**: Mobile app-like experience
+
+## 📱 Installation
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the app.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🔧 Configuration
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Copy `.env.example` to `.env.local`
+2. Add your Anthropic API key:
+   ```
+   ANTHROPIC_API_KEY=sk-ant-api03-...
+   ```
 
-## Learn More
+## 📖 Reading Methods
 
-To learn more about Next.js, take a look at the following resources:
+### Tanridna (27 cards)
+The traditional method showing complete life analysis with past, present, future, hopes, and fears mapped across a 9x3 grid.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Imperial Cross (10 cards)  
+A Yes/No method with cards placed in a cross formation, perfect for specific questions.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Photo AI Reading
+Upload a photo of your physical card spread and get AI analysis with card recognition and interpretation.
 
-## Deploy on Vercel
+## 🎯 Special Features
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Friday Energy**: The app recognizes Fridays as the traditional day for Deste readings
+- **Significator Selection**: Choose your representative card based on appearance
+- **Reversed Cards**: Proper handling of upright vs. reversed meanings  
+- **Positive/Negative Classification**: For Imperial Cross Yes/No determinations
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🎨 Design Philosophy
+
+The app embodies the mystical nature of Deste with:
+- Deep purple and gold color scheme
+- Elegant serif typography (Crimson Text)
+- Smooth card flip animations
+- Mystical glowing effects
+- Mobile-optimized touch interactions
+
+## 📚 Card Data
+
+All 65 cards are fully implemented with:
+- Greek names and meanings
+- Upright and reversed interpretations
+- Element classifications (Ebony, Ruby, Emerald, Diamond)
+- Category groupings
+- Positive/negative designations
+
+## 🔮 AI Integration
+
+The app uses Anthropic's Claude AI for:
+- Digital reading interpretations
+- Photo analysis and card recognition
+- Traditional wisdom combined with modern AI insights
+
+## 🌟 Future Enhancements
+
+- Real card image integration
+- User reading history
+- Push notifications for daily cards
+- Advanced photo recognition
+- Multi-language support
+
+---
+
+**Maria's Personal Deste App** - Where ancient wisdom meets modern technology 🎴✨
