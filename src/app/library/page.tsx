@@ -2,14 +2,15 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card as UICard, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ArrowLeft, Crown, Sword, Heart, Diamond } from 'lucide-react';
 import Link from 'next/link';
-import { CARDS, getCardsByCategory, getElementColor } from '@/data/cards';
-import type { CardCategory } from '@/types/cards';
+import { getCardsByCategory, getElementColor } from '@/data/cards';
+import type { CardCategory, Card } from '@/types/cards';
+import { LucideIcon } from 'lucide-react';
 
-const categoryIcons: Record<CardCategory, any> = {
+const categoryIcons: Record<CardCategory, LucideIcon> = {
   'Πασάδες': Crown,
   'Σουλτάνοι': Crown,
   'Χανούμισσες': Heart,
@@ -22,17 +23,17 @@ const categoryIcons: Record<CardCategory, any> = {
 };
 
 export default function LibraryPage() {
-  const [selectedCard, setSelectedCard] = useState<any>(null);
+  const [selectedCard, setSelectedCard] = useState<Card | null>(null);
 
   const personCategories: CardCategory[] = ['Πασάδες', 'Σουλτάνοι', 'Χανούμισσες', 'Σουλτάνες', 'Άλογα', 'Τζαν Mag', 'Τζαν Στοιχείων'];
   const symbolCategories: CardCategory[] = ['Βασικά Σύμβολα', 'Σχήματα'];
 
-  const renderCardGrid = (cards: any[]) => (
+  const renderCardGrid = (cards: Card[]) => (
     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
       {cards.map((card) => {
         const Icon = categoryIcons[card.category];
         return (
-          <Card 
+          <UICard 
             key={card.id} 
             className={`cursor-pointer transition-all duration-300 hover:scale-105 hover:mystical-glow ${getElementColor(card.element)}`}
             onClick={() => setSelectedCard(card)}
@@ -54,7 +55,7 @@ export default function LibraryPage() {
                 {card.category}
               </CardDescription>
             </CardContent>
-          </Card>
+          </UICard>
         );
       })}
     </div>
@@ -132,7 +133,7 @@ export default function LibraryPage() {
             className="fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-50"
             onClick={() => setSelectedCard(null)}
           >
-            <Card 
+            <UICard 
               className={`max-w-md w-full card-mystical mystical-glow ${getElementColor(selectedCard.element)}`}
               onClick={(e) => e.stopPropagation()}
             >
@@ -195,7 +196,7 @@ export default function LibraryPage() {
                   </div>
                 </div>
               </CardContent>
-            </Card>
+            </UICard>
           </div>
         )}
       </div>

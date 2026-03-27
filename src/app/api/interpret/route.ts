@@ -5,6 +5,21 @@ const anthropic = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY || '',
 });
 
+interface InterpretationRequest {
+  method: 'tanridna' | 'imperial_cross';
+  cards: Array<{
+    id: string;
+    name: string;
+    position: string;
+    isReversed: boolean;
+    uprightMeaning: string;
+    reversedMeaning: string;
+    sameUpDownMeaning?: boolean;
+  }>;
+  question?: string;
+  significator?: string;
+}
+
 export async function POST(request: NextRequest) {
   try {
     if (!process.env.ANTHROPIC_API_KEY) {
@@ -14,7 +29,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const body = await request.json();
+    const body: InterpretationRequest = await request.json();
     const { method, cards, question, significator } = body;
 
     if (!method || !cards) {
@@ -33,7 +48,7 @@ export async function POST(request: NextRequest) {
 Πρόσωπο (Significator): ${significator || 'Δεν καθορίστηκε'}
 
 Κάρτες του ρίξματος:
-${cards.map((card: any, index: number) => 
+${cards.map((card, index) => 
   `${index + 1}. ${card.name} (${card.position}) - ${card.isReversed ? 'Ανάποδα' : 'Όρθιο'}: ${card.isReversed && !card.sameUpDownMeaning ? card.reversedMeaning : card.uprightMeaning}`
 ).join('\n')}
 
@@ -45,13 +60,13 @@ ${cards.map((card: any, index: number) =>
 
 Γράψε στα ελληνικά με παραδοσιακό αλλά προσιτό ύφος.`;
     } else if (method === 'imperial_cross') {
-      const outcomeCard = cards.find((c: any) => c.position === 'outcome');
+      const outcomeCard = cards.find((c) => c.position === 'outcome');
       const isPositiveOutcome = outcomeCard ? determineIfPositive(outcomeCard) : false;
       
       prompt = `Ερμήνευσε τον παρακάτω Αυτοκρατορικό Σταυρό για την ερώτηση: "${question}"
 
 Κάρτες του ρίξματος:
-${cards.map((card: any) => 
+${cards.map((card) => 
   `${card.position}: ${card.name} ${card.isReversed ? '(Ανάποδα)' : '(Όρθιο)'} - ${card.isReversed && !card.sameUpDownMeaning ? card.reversedMeaning : card.uprightMeaning}`
 ).join('\n')}
 
@@ -88,7 +103,7 @@ ${cards.map((card: any) =>
   }
 }
 
-function determineIfPositive(card: any): boolean {
+function determineIfPositive(card: { id: string; isReversed: boolean; sameUpDownMeaning?: boolean }): boolean {
   const positiveCards = [
     'agkyra', 'alepou', 'anthi', 'attart', 'astra', 'vera', 'vouno', 'grama', 'dendro', 
     'dervis', 'dromos', 'ilios', 'kamila', 'kardia', 'kipoi', 'kleidi', 'korani', 

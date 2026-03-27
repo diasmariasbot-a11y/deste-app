@@ -1,9 +1,9 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowLeft, Shuffle, Eye, Sparkles, User } from 'lucide-react';
+import { ArrowLeft, Shuffle, Sparkles, User } from 'lucide-react';
 import Link from 'next/link';
 import { getCardsForReading, getSignificatorCards, getElementColor, TANRIDNA_POSITIONS } from '@/data/cards';
 import { toast } from 'sonner';
@@ -16,7 +16,7 @@ export default function TanridnaReadingPage() {
   const [selectedSignificator, setSelectedSignificator] = useState<CardType | null>(null);
   const [drawnCards, setDrawnCards] = useState<DrawnCard[]>([]);
   const [flippedCards, setFlippedCards] = useState<Set<string>>(new Set());
-  const [isDealing, setIsDealing] = useState(false);
+  const [, setIsDealing] = useState(false);
   const [interpretation, setInterpretation] = useState<string>('');
 
   const significatorCards = getSignificatorCards();

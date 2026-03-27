@@ -1,13 +1,13 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowLeft, Shuffle, Eye, Sparkles, Plus, HelpCircle } from 'lucide-react';
+import { ArrowLeft, Shuffle, Sparkles, Plus, HelpCircle } from 'lucide-react';
 import Link from 'next/link';
-import { getCardsForReading, getElementColor, IMPERIAL_CROSS_POSITIONS, POSITIVE_CARDS, NEGATIVE_CARDS } from '@/data/cards';
+import { getCardsForReading, getElementColor, IMPERIAL_CROSS_POSITIONS, POSITIVE_CARDS } from '@/data/cards';
 import { toast } from 'sonner';
-import type { Card as CardType, DrawnCard } from '@/types/cards';
+import type { DrawnCard } from '@/types/cards';
 
 type ReadingState = 'setup' | 'shuffling' | 'dealing' | 'reading' | 'interpretation';
 
@@ -16,7 +16,7 @@ export default function ImperialCrossReadingPage() {
   const [question, setQuestion] = useState<string>('');
   const [drawnCards, setDrawnCards] = useState<DrawnCard[]>([]);
   const [flippedCards, setFlippedCards] = useState<Set<string>>(new Set());
-  const [isDealing, setIsDealing] = useState(false);
+  const [, setIsDealing] = useState(false);
   const [interpretation, setInterpretation] = useState<string>('');
   const [finalAnswer, setFinalAnswer] = useState<'yes' | 'no' | null>(null);
 
@@ -101,59 +101,68 @@ export default function ImperialCrossReadingPage() {
     await new Promise(resolve => setTimeout(resolve, 3000));
     
     const answerText = isPositive ? 'ΝΑΙ' : 'ΟΧΙ';
-    const answerColor = isPositive ? 'text-emerald-400' : 'text-red-400';
+    // const answerColor = isPositive ? 'text-emerald-400' : 'text-red-400';
     
-    const mockInterpretation = `
-**Ερώτηση:** "${question}"
+    const presentCard = drawnCards.find(dc => dc.position.id === 'present');
+    const crossCard = drawnCards.find(dc => dc.position.id === 'cross');
+    const crownCard = drawnCards.find(dc => dc.position.id === 'crown');
+    const foundationCard = drawnCards.find(dc => dc.position.id === 'foundation');
+    const pastCard = drawnCards.find(dc => dc.position.id === 'past');
+    const futureCard = drawnCards.find(dc => dc.position.id === 'future');
+    const yourselfCard = drawnCards.find(dc => dc.position.id === 'yourself');
+    const environmentCard = drawnCards.find(dc => dc.position.id === 'environment');
+    const hopesFearsCard = drawnCards.find(dc => dc.position.id === 'hopes_fears');
+
+    const presentMeaning = presentCard?.isReversed && !presentCard.card.sameUpDownMeaning 
+      ? presentCard.card.reversedMeaning 
+      : presentCard?.card.uprightMeaning || '';
+
+    const outcomeMeaning = outcomeCard.isReversed && !outcomeCard.card.sameUpDownMeaning
+      ? outcomeCard.card.reversedMeaning
+      : outcomeCard.card.uprightMeaning;
+
+    const conclusionText = isPositive 
+      ? `Τα χαρτιά δίνουν μια θετική απάντηση στην ερώτησή σας. Η κάρτα "${outcomeCard.card.name}" ${outcomeCard.isReversed ? 'ανάποδα ' : ''}υποδηλώνει ότι η κατάσταση θα εξελιχθεί υπέρ σας. Εμπιστευτείτε τη διαδικασία και προχωρήστε με αυτοπεποίθηση.`
+      : `Τα χαρτιά δίνουν μια αρνητική απάντηση στην ερώτησή σας. Η κάρτα "${outcomeCard.card.name}" ${outcomeCard.isReversed ? 'ανάποδα ' : ''}δείχνει ότι αυτή τη στιγμή οι συνθήκες δεν είναι ευνοϊκές. Ίσως χρειάζεται να αναθεωρήσετε την προσέγγισή σας ή να περιμένετε καλύτερο timing.`;
+
+    const mockInterpretation = `**Ερώτηση:** "${question}"
 
 **Απάντηση: ${answerText}**
 
 **Ανάλυση Αυτοκρατορικού Σταυρού:**
 
-**Παρούσα Κατάσταση (Κέντρο):** ${drawnCards.find(dc => dc.position.id === 'present')?.card.name || 'Άγνωστη'}
-${drawnCards.find(dc => dc.position.id === 'present')?.isReversed ? '⬇️' : '⬆️'} ${
-  drawnCards.find(dc => dc.position.id === 'present')?.isReversed 
-    ? drawnCards.find(dc => dc.position.id === 'present')?.card.reversedMeaning || ''
-    : drawnCards.find(dc => dc.position.id === 'present')?.card.uprightMeaning || ''
-}
+**Παρούσα Κατάσταση (Κέντρο):** ${presentCard?.card.name || 'Άγνωστη'}
+${presentCard?.isReversed ? '⬇️' : '⬆️'} ${presentMeaning}
 
-**Εμπόδιο/Βοήθεια:** ${drawnCards.find(dc => dc.position.id === 'cross')?.card.name || 'Άγνωστη'}
-Αυτό που επηρεάζει άμεσα την κατάσταση${drawnCards.find(dc => dc.position.id === 'cross')?.isReversed ? ' (ανάποδα)' : ''}.
+**Εμπόδιο/Βοήθεια:** ${crossCard?.card.name || 'Άγνωστη'}
+Αυτό που επηρεάζει άμεσα την κατάσταση${crossCard?.isReversed ? ' (ανάποδα)' : ''}.
 
-**Στεφάνι (Δυνατότητες):** ${drawnCards.find(dc => dc.position.id === 'crown')?.card.name || 'Άγνωστη'}
-Οι ευκαιρίες και δυνατότητες που υπάρχουν${drawnCards.find(dc => dc.position.id === 'crown')?.isReversed ? ' (περιορισμένες)' : ''}.
+**Στεφάνι (Δυνατότητες):** ${crownCard?.card.name || 'Άγνωστη'}
+Οι ευκαιρίες και δυνατότητες που υπάρχουν${crownCard?.isReversed ? ' (περιορισμένες)' : ''}.
 
-**Θεμέλιο (Βάση):** ${drawnCards.find(dc => dc.position.id === 'foundation')?.card.name || 'Άγνωστη'}
+**Θεμέλιο (Βάση):** ${foundationCard?.card.name || 'Άγνωστη'}
 Οι βαθύτερες αιτίες και το υπόβαθρο της κατάστασης.
 
-**Παρελθόν:** ${drawnCards.find(dc => dc.position.id === 'past')?.card.name || 'Άγνωστη'}
+**Παρελθόν:** ${pastCard?.card.name || 'Άγνωστη'}
 Επιρροές από το παρελθόν που διαμορφώνουν την παρούσα κατάσταση.
 
-**Άμεσο Μέλλον:** ${drawnCards.find(dc => dc.position.id === 'future')?.card.name || 'Άγνωστη'}
+**Άμεσο Μέλλον:** ${futureCard?.card.name || 'Άγνωστη'}
 Τι να περιμένετε στο εγγύς μέλλον.
 
-**Η Στάση σας:** ${drawnCards.find(dc => dc.position.id === 'yourself')?.card.name || 'Άγνωστη'}
+**Η Στάση σας:** ${yourselfCard?.card.name || 'Άγνωστη'}
 Πώς προσεγγίζετε την κατάσταση και τι μπορείτε να αλλάξετε.
 
-**Περιβάλλον:** ${drawnCards.find(dc => dc.position.id === 'environment')?.card.name || 'Άγνωστη'}
+**Περιβάλλον:** ${environmentCard?.card.name || 'Άγνωστη'}
 Επιρροές από άλλους ανθρώπους και το περιβάλλον σας.
 
-**Επιθυμίες/Φόβοι:** ${drawnCards.find(dc => dc.position.id === 'hopes_fears')?.card.name || 'Άγνωστη'}
+**Επιθυμίες/Φόβοι:** ${hopesFearsCard?.card.name || 'Άγνωστη'}
 Οι εσωτερικές σας επιθυμίες και ανησυχίες.
 
 **Τελικό Αποτέλεσμα:** ${outcomeCard.card.name}
-${outcomeCard.isReversed ? '⬇️' : '⬆️'} ${
-  outcomeCard.isReversed && !outcomeCard.card.sameUpDownMeaning
-    ? outcomeCard.card.reversedMeaning
-    : outcomeCard.card.uprightMeaning
-}
+${outcomeCard.isReversed ? '⬇️' : '⬆️'} ${outcomeMeaning}
 
 **Συμπέρασμα:**
-${isPositive 
-  ? `Τα χαρτιά δίνουν μια θετική απάντηση στην ερώτησή σας. Η κάρτα "${outcomeCard.card.name}" ${outcomeCard.isReversed ? 'ανάποδα ' : ''}υποδηλώνει ότι η κατάσταση θα εξελιχθεί υπέρ σας. Εμπιστευτείτε τη διαδικασία και προχωρήστε με αυτοπεποίθηση.`
-  : `Τα χαρτιά δίνουν μια αρνητική απάντηση στην ερώτησή σας. Η κάρτα "${outcomeCard.card.name}" ${outcomeCard.isReversed ? 'ανάποδα ' : ''}δείχνει ότι αυτή τη στιγμή οι συνθήκες δεν είναι ευνοϊκές. Ίσως χρειάζεται να αναθεωρήσετε την προσέγγισή σας ή να περιμένετε καλύτερο timing.`
-}
-    `;
+${conclusionText}`;
     
     setInterpretation(mockInterpretation);
   };

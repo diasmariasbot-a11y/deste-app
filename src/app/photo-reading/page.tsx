@@ -44,10 +44,10 @@ export default function PhotoReadingPage() {
     await new Promise(resolve => setTimeout(resolve, 1500));
     
     setAnalysisState('analyzing');
-    await analyzeImage(file);
+    await analyzeImage();
   };
 
-  const analyzeImage = async (file: File) => {
+  const analyzeImage = async () => {
     try {
       // In a real implementation, you would:
       // 1. Upload the image to your backend

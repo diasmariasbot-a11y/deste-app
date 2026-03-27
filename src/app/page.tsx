@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card as UICard, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { 
   BookOpen, 
@@ -14,10 +14,11 @@ import {
   Zap
 } from 'lucide-react';
 import Link from 'next/link';
-import { getCardById, CARDS } from '@/data/cards';
+import { CARDS } from '@/data/cards';
+import type { Card } from '@/types/cards';
 
 export default function HomePage() {
-  const [dailyCard, setDailyCard] = useState<any>(null);
+  const [dailyCard, setDailyCard] = useState<Card | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -109,7 +110,7 @@ export default function HomePage() {
                 <p className="text-muted-foreground">Τα χαρτιά αποκαλύπτουν...</p>
               </div>
             ) : dailyCard ? (
-              <Card className="max-w-md mx-auto card-mystical hover:mystical-glow transition-all duration-300">
+              <UICard className="max-w-md mx-auto card-mystical hover:mystical-glow transition-all duration-300">
                 <CardHeader className="text-center pb-4">
                   <CardTitle className="card-title text-2xl">{dailyCard.name}</CardTitle>
                   <CardDescription className="text-amber-200/80">
@@ -135,7 +136,7 @@ export default function HomePage() {
                     </div>
                   )}
                 </CardContent>
-              </Card>
+              </UICard>
             ) : null}
           </TabsContent>
 
@@ -167,7 +168,7 @@ export default function HomePage() {
             
             <div className="grid gap-4 md:grid-cols-2 max-w-2xl mx-auto">
               <Link href="/reading/tanridna">
-                <Card className="card-mystical hover:mystical-glow transition-all duration-300 cursor-pointer">
+                <UICard className="card-mystical hover:mystical-glow transition-all duration-300 cursor-pointer">
                   <CardHeader>
                     <CardTitle className="text-primary">Tanridna</CardTitle>
                     <CardDescription>27 κάρτες - Πλήρης ανάλυση</CardDescription>
@@ -177,11 +178,11 @@ export default function HomePage() {
                       Η παραδοσιακή μέθοδος που αποκαλύπτει παρελθόν, παρόν και μέλλον
                     </p>
                   </CardContent>
-                </Card>
+                </UICard>
               </Link>
 
               <Link href="/reading/imperial-cross">
-                <Card className="card-mystical hover:mystical-glow transition-all duration-300 cursor-pointer">
+                <UICard className="card-mystical hover:mystical-glow transition-all duration-300 cursor-pointer">
                   <CardHeader>
                     <CardTitle className="text-primary">Αυτοκρατορικός Σταυρός</CardTitle>
                     <CardDescription>10 κάρτες - ΝΑΙ/ΟΧΙ</CardDescription>
@@ -191,7 +192,7 @@ export default function HomePage() {
                       Ιδανικό για συγκεκριμένες ερωτήσεις που χρειάζονται απάντηση
                     </p>
                   </CardContent>
-                </Card>
+                </UICard>
               </Link>
             </div>
           </TabsContent>
@@ -232,7 +233,7 @@ export default function HomePage() {
             </div>
             
             <div className="max-w-2xl mx-auto">
-              <Card className="card-mystical">
+              <UICard className="card-mystical">
                 <CardContent className="p-6">
                   <div className="flex items-start gap-3">
                     <Star className="w-6 h-6 text-primary mt-1 flex-shrink-0" />
@@ -245,7 +246,7 @@ export default function HomePage() {
                     </div>
                   </div>
                 </CardContent>
-              </Card>
+              </UICard>
             </div>
           </TabsContent>
         </Tabs>

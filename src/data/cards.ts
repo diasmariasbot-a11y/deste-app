@@ -1,4 +1,4 @@
-import { Card, ReadingMethod, ReadingPosition } from '@/types/cards';
+import { Card, ReadingMethod, ReadingPosition, Element, CardCategory } from '@/types/cards';
 
 export const CARDS: Card[] = [
   // Πασάδες (νεαρότεροι άνδρες)
